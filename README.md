@@ -1,6 +1,9 @@
 # Advent of Code 2026 - Axel (XL)
 > https://adventofcode.com/2026/
 
+> [!NOTE]
+> I’m a sysadmin, not a software developer. My code is probably neither elegant nor fast, but I tried to make it readable and robust.
+
 ---
 
 ## Day 01
@@ -29,6 +32,21 @@
 ```text
 3475
 5677
+```
+
+---
+
+## Day 03
+> https://adventofcode.com/2026/day/3
+
+### Input: [`input-03.txt`](./day-03/input-03.txt)
+
+### Code: [`code-03.pl`](./day-03/code-03.pl)
+
+### Output:
+```text
+288
+1164
 ```
 
 ---
