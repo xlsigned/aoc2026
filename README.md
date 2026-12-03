@@ -41,7 +41,9 @@
 
 ### Input: [`input-03.txt`](./day-03/input-03.txt)
 
-### Code: [`code-03.pl`](./day-03/code-03.pl)
+### Code: [`code-03.pl`](./day-03/code-03.pl) [`code-03.go`](./day-03/code-03.go)
+> [!NOTE]
+> The **golang** port of my original **perl** solution is a bit longer but significantly faster.
 
 ### Output:
 ```text
