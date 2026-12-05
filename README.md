@@ -59,8 +59,6 @@
 ### Input: [`input-04.txt`](./day-04/input-04.txt)
 
 ### Code: [`code-04.pl`](./day-04/code-04.pl)
-> [!NOTE]
-> I think that I actually do not need `is_match()` anymore with the *looking ahead symbol picker* ...
 
 ### Output:
 ```text
