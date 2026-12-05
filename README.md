@@ -59,11 +59,32 @@
 ### Input: [`input-04.txt`](./day-04/input-04.txt)
 
 ### Code: [`code-04.pl`](./day-04/code-04.pl)
+> [!NOTE]
+> So far the hardest for me. Due to lack of ideas I had a brute force version solve Part 1,
+> but that would never have solved Part 2. Took quite a while until it clicked, i.e. to use
+> available fixed input as early as possible to "tie variables".
 
 ### Output:
 ```text
 8029
 1605
+```
+
+---
+
+## Day 05
+> https://adventofcode.com/2026/day/5
+
+### Input: [`input-05.txt`](./day-05/input-05.txt)
+
+### Code: [`code-05.pl`](./day-05/code-05.pl)
+> [!NOTE]
+> The one that screamed **PERL** ... I found it a lot easier (straight-forward) than yesterday's puzzle.
+
+### Output:
+```text
+14771 after 3 loops
+43203833 after 12 loops
 ```
 
 ---
