@@ -2,7 +2,10 @@
 > https://adventofcode.com/2026/
 
 > [!NOTE]
-> I’m a sysadmin, not a software developer. My code is probably neither elegant nor fast, but I tried to make it readable and robust.
+> I’m a sysadmin, not a software developer. My code is probably neither elegant nor fast,
+> but I tried to make it readable and robust.
+>
+> All programs read their (test) input from `STDIN` and write their output to `STDOUT`.
 
 ---
 

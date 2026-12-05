@@ -1,2 +1,15 @@
-# Ignore everything for now
+# Ignore everything ...
 *
+
+# ... but
+!.gitignore
+!*.json
+!*.md
+!*.txt
+!*.pl
+!*.go
+!go.mod
+!go.sum
+
+# .. even in sub-directories
+!*/
