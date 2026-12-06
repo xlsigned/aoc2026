@@ -92,4 +92,22 @@
 
 ---
 
+## Day 06
+> https://adventofcode.com/2026/day/6
+
+### Input: [`input-06.txt`](./day-06/input-06.txt)
+
+### Code: [`code-06.pl`](./day-06/code-06.pl)
+> [!NOTE]
+> I love graph theory but hate geometry ... Mapping the coordinates took me a while.
+> A slightly bigger test input, e. g. `7x7`, would have been helpful, too.
+
+### Output:
+```text
+Center: 499 at [20,20] on source grid
+Position(direct): 2026 at [45.0, 55.0] on destination grid
+```
+
+---
+
 ![aoc2026](./img/aoc2026.png)
