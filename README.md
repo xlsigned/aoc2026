@@ -9,7 +9,7 @@
 
 ---
 
-## Day 01
+## Day 01 - Dusty Shed
 > https://adventofcode.com/2026/day/1
 
 ### Input: [`input-01.txt`](./day-01/input-01.txt)
@@ -24,7 +24,7 @@
 
 ---
 
-## Day 02
+## Day 02 - Fulminating Farmland
 > https://adventofcode.com/2026/day/2
 
 ### Input: [`input-02.txt`](./day-02/input-02.txt)
@@ -39,7 +39,7 @@
 
 ---
 
-## Day 03
+## Day 03 - Foggy Forest
 > https://adventofcode.com/2026/day/3
 
 ### Input: [`input-03.txt`](./day-03/input-03.txt)
@@ -56,7 +56,7 @@
 
 ---
 
-## Day 04
+## Day 04 - Perilous Pier
 > https://adventofcode.com/2026/day/4
 
 ### Input: [`input-04.txt`](./day-04/input-04.txt)
@@ -75,7 +75,7 @@
 
 ---
 
-## Day 05
+## Day 05 - Rhythmic Factory
 > https://adventofcode.com/2026/day/5
 
 ### Input: [`input-05.txt`](./day-05/input-05.txt)
@@ -92,7 +92,7 @@
 
 ---
 
-## Day 06
+## Day 06 - Obscured Airfield
 > https://adventofcode.com/2026/day/6
 
 ### Input: [`input-06.txt`](./day-06/input-06.txt)
@@ -106,6 +106,21 @@
 ```text
 Center: 499 at [20,20] on source grid
 Position(direct): 2026 at [45.0, 55.0] on destination grid
+```
+
+---
+
+## Day 07 - Lava Flows
+> https://adventofcode.com/2026/day/7
+
+### Input: [`input-07.txt`](./day-07/input-07.txt)
+
+### Code: [`code-07.pl`](./day-07/code-07.pl)
+
+### Output:
+```text
+
+
 ```
 
 ---
