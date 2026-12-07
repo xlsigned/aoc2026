@@ -115,12 +115,15 @@ Position(direct): 2026 at [45.0, 55.0] on destination grid
 
 ### Input: [`input-07.txt`](./day-07/input-07.txt)
 
-### Code: [`code-07.pl`](./day-07/code-07.pl)
+### Code: [`code-07-gen1.pl`](./day-07/code-07-gen1.pl)
+> [!NOTE]
+> My *naive* (`code-07-gen1.pl`) solution solves **Part 1** but fails miserably on **Part 2**.
+> Looks like I actually need to solve a system of linear equations ...
 
 ### Output:
 ```text
-
-
+SHOVEL --> [17179,18476]
+X      --> [?????,?????]
 ```
 
 ---
