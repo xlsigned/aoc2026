@@ -1,9 +1,43 @@
 #!/usr/bin/env perl
-use strict;
-use warnings;
 use v5.36;
 
 my %nodes = ();
+
+# ---- main ----
+
+while (<>) {
+	chomp;
+	if (m/([A-Z]+)\s+is\s+at\s+([+-]?\d+),\s*([+-]?\d+)/) { # A is at 10606,13707
+		my ($v, $ic, $jc) = ($1, 0+($2), 0+($3));
+		add_rule($v, 'op0c', [], [$ic,$jc], $&)
+	} elsif (m/([A-Z]+)\s+is\s([+-]?\d+),\s*([+-]?\d+)\s+from\s+([A-Z]+)/) { # B is +17,-161 from A
+		my ($v, $ic, $jc, $w) = ($1, 0+($2), 0+($3), $4);
+		add_rule($v, 'op1c', [$w], [ $ic, $jc], $&);
+		add_rule($w, 'op1c', [$v], [-$ic,-$jc], $&);
+	} elsif (m/([A-Z]+)\s+is\s+between\s+([A-Z]+)\s+and\s+([A-Z]+)/) { # D is between E and B
+		my ($v, $x, $y, ) = ($1, $2, $3);
+		add_rule($v, 'op2m', [$x,$y], undef, $&);
+		add_rule($x, 'op2r', [$v,$y], undef, $&);
+		add_rule($y, 'op2r', [$v,$x], undef, $&);
+	}
+}
+
+while (1) { # until X is bound or no rules could be fired
+	my $fired = 0;
+	foreach my $v (sort keys %nodes) {
+		if (!defined($nodes{$v}->{pos})) {
+			foreach my $rule (@{$nodes{$v}->{rules}}) {
+				$fired += apply_rule($rule);
+			}
+		}
+	}
+	last if exists $nodes{X} and defined($nodes{X}->{pos});
+	last if !$fired;
+}
+
+print_stats();
+
+# ---- subs ----
 
 sub op0c($c) { # tag: "$v = [$ic,$jc]" -- src: A is at 10606,13707
 	my ($ic, $jc) = @{$c};
@@ -76,23 +110,6 @@ sub add_rule($v, $op, $aref, $cref, $src) { # $args may be [] but not undef, $cr
 	return undef # no rule was added (we skip unneeded/duplicate rules)
 }
 
-while (<>) {
-	chomp;
-	if (m/([A-Z]+)\s+is\s+at\s+([+-]?\d+),\s*([+-]?\d+)/) { # A is at 10606,13707
-		my ($v, $ic, $jc) = ($1, 0+($2), 0+($3));
-		add_rule($v, 'op0c', [], [$ic,$jc], $&)
-	} elsif (m/([A-Z]+)\s+is\s([+-]?\d+),\s*([+-]?\d+)\s+from\s+([A-Z]+)/) { # B is +17,-161 from A
-		my ($v, $ic, $jc, $w) = ($1, 0+($2), 0+($3), $4);
-		add_rule($v, 'op1c', [$w], [ $ic, $jc], $&);
-		add_rule($w, 'op1c', [$v], [-$ic,-$jc], $&);
-	} elsif (m/([A-Z]+)\s+is\s+between\s+([A-Z]+)\s+and\s+([A-Z]+)/) { # D is between E and B
-		my ($v, $x, $y, ) = ($1, $2, $3);
-		add_rule($v, 'op2m', [$x,$y], undef, $&);
-		add_rule($x, 'op2r', [$v,$y], undef, $&);
-		add_rule($y, 'op2r', [$v,$x], undef, $&);
-	}
-}
-
 sub get_positions($aref) { # returns undef, if not all args are bound
 	die "get_postions: aref not defined" if !(ref($aref) eq 'ARRAY');
 	my @positions = ();
@@ -138,50 +155,39 @@ sub apply_rule($rule) { # 1 on success (produced NEW binding), 0 otherwise
 	return 1;
 }
 
-while (1) { # until X is bound or no rules could be fired
-	my $fired = 0;
-	foreach my $v (sort keys %nodes) {
-		if (!defined($nodes{$v}->{pos})) {
-			foreach my $rule (@{$nodes{$v}->{rules}}) {
-				$fired += apply_rule($rule);
+sub print_stats() {
+	my %stats;
+	foreach my $v (keys %nodes) {
+		$stats{n_total}++;
+		if (defined($nodes{$v}->{pos})) {
+			$stats{n_bound}++
+		} else {
+			$stats{n_free}++
+		}
+		foreach my $rule (@{$nodes{$v}->{rules}}) {
+			my $op = $rule->{op};
+			$stats{r_total}++;
+			$stats{$op}++;
+		}
+	}
+	print "------------------------------------------------------------------\n";
+	printf "Nodes: total=%d -- bound=%d -- free=%d",
+		$stats{n_total}, $stats{n_bound}, $stats{n_free};
+	print "\n------------------------------------------------------------------\n";
+	printf "Rules: total=%d", $stats{r_total};
+	foreach my $key (sort grep {m/^op/} keys %stats) {
+		printf " -- %s=%d", $key, $stats{$key}
+	}
+	print "\n------------------------------------------------------------------\n";
+	for my $v ('SHOVEL','X') {
+		if (exists $nodes{$v}) {
+			if (defined(my $pos = $nodes{$v}->{pos})) {
+				my ($i, $j) = @{$nodes{$v}->{pos}};
+				printf "%-6s --> [%d,%d]\n", $v, $i, $j;
+			} else {
+				printf "%-6s --> [?????,?????]\n", $v;
 			}
 		}
 	}
-	last if exists $nodes{X} and defined($nodes{X}->{pos});
-	last if !$fired;
+	print "------------------------------------------------------------------\n";
 }
-
-my %stats;
-foreach my $v (keys %nodes) {
-	$stats{n_total}++;
-	if (defined($nodes{$v}->{pos})) {
-		$stats{n_bound}++
-	} else {
-		$stats{n_free}++
-	}
-	foreach my $rule (@{$nodes{$v}->{rules}}) {
-		my $op = $rule->{op};
-		$stats{r_total}++;
-		$stats{$op}++;
-	}
-}
-print "------------------------------------------------------------------\n";
-printf "Nodes: total=%d -- bound=%d -- free=%d",
-	$stats{n_total}, $stats{n_bound}, $stats{n_free};
-print "\n------------------------------------------------------------------\n";
-printf "Rules: total=%d", $stats{r_total};
-foreach my $key (sort grep {m/^op/} keys %stats) {
-	printf " -- %s=%d", $key, $stats{$key}
-}
-print "\n------------------------------------------------------------------\n";
-for my $v ('SHOVEL','X') {
-	if (exists $nodes{$v}) {
-		if (defined(my $pos = $nodes{$v}->{pos})) {
-			my ($i, $j) = @{$nodes{$v}->{pos}};
-			printf "%-6s --> [%d,%d]\n", $v, $i, $j;
-		} else {
-			printf "%-6s --> [?????,?????]\n", $v;
-		}
-	}
-}
-print "------------------------------------------------------------------\n";
