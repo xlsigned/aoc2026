@@ -123,7 +123,7 @@ Position(direct): 2026 at [45.0, 55.0] on destination grid
 ### Output:
 ```text
 SHOVEL --> [17179,18476]
-X      --> [?????,?????]
+X      --> [14955,13453]
 ```
 
 ---
