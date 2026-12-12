@@ -115,15 +115,91 @@ Position(direct): 2026 at [45.0, 55.0] on destination grid
 
 ### Input: [`input-07.txt`](./day-07/input-07.txt)
 
-### Code: [`code-07-gen1.pl`](./day-07/code-07-gen1.pl)
+### Code: [`code-07-gen1.pl`](./day-07/code-07-gen1.pl) [`code-07.pl`](./day-07/code-07.pl)
 > [!NOTE]
-> My *naive* (`code-07-gen1.pl`) solution solves **Part 1** but fails miserably on **Part 2**.
-> Looks like I actually need to solve a system of linear equations ...
+> My **naive** (`code-07-gen1.pl`) solution solved **Part 1** but failed miserably on **Part 2**
+> which made me realize that I actually needed to solve **Linear Equations**.
+>
+> Since I couldn't find any **Solver for (Sparse) Linear Equations (in 2D-Points)** on **CPAN**,
+> I ended up coding it from scratch which required refreshing my rusty knowledge on
+> **Guassian Elimination**. It became soon clear that `code-07-gen1.pl` was basically just the
+> **back-substitution** step (called `ripple` in `code-07.pl`) of the complete algorithm.
+>
+> I struggled the most with handling the **left-over nodes** which have not been chosen as a
+> **pivot** during **triangulation** (first phase of `dribble` in `code-07.pl`) because the
+> system is **underdetermined**, i.e. there are `87` more nodes than there are (independent)
+> equations in my **input**. An early version of `code-07.pl` was able to to find the position
+> of `X`, but it required multiple iterations of `ripple` and `dribble` and would sometimes
+> even fail due to the **non-deterministic** nature of **perl hashes** which influenced
+> the order in which **pivots** were picked.
+>
+> While I was able to **fine-tune** (`sort keys ...`) the **pivot** selection order
+> to always produce the correct position of `X` (and get my second ⭐), my solution still
+> needed more than one `dribble` pass which felt wrong or at least not satisfying.
+>
+> By the way, I quickly ruled out **rounding errors** as a problem, because the
+> (carefully crafted, e.g. `D is between E and B`) **input** only ever produces `weights`
+> with powers of `2` in the denominator, which is the best case scenario for
+> **floating point arithmetic** on a computer.
+>
+> It clicked when I realized that at the end of `dribble` (phase 1) I can simply `assume`
+> **ANY** position for the **left-over nodes** (see above) and `substitute` the chosen value
+> in the remaining equations. This produces enough equations of `degree 1` that a final `ripple`
+> always solves the entire system. I kept the deterministic choices (`sort keys ...`), but only to
+> force the output (order) to be identical on every run. I also kept the initial `riple` before
+> `dribble` which isn't actually needed for a complete solve, but it significantly (`329`)
+> reduces the number of equations left for `dribble` and it already finds the `SHOVEL` ...
+>
+> This left a final question to be answered: **How do we know whether the position of a solved node
+> depends on an `assumed` value or not?** I'm hopefully addressing this correctly by tracing the
+> influence of `assumed` nodes on equations and the influence of equations with `assumed` nodes
+> on derived nodes during `ripple` and `substitute` and by detecting when the influences cancel out.
+>
+> Nodes can be in any of the following **states**:
+> - `free`: The node has not been assigned a position (only while not finished).
+> - `bound`: The node as been assigned a definitive position that does not depend on any
+>	`assumed` node position.
+> - `assumed`: The node has been directly assigned an `assumed` position during the second phase of `dripple`.
+> - `assumed+`: The node has been assigned a position by `ripple` or `substutute` that depends
+> 	on at least one `assumed` node position.
+
+### Output: [`output-07.txt`](./day-07/output-07.txt)
+```text
+---- stats ---------------------------------------------------------
+Nodes: total    = 870
+   --> assumed  =  87
+   --> assumed+ = 168
+   --> bound    = 615
+   --> free     =   0
+--------------------------------------------------------------------
+Equations: total = 783
+    --> degree 0 = 783
+    --> degree 1 =   0
+    --> degree 2 =   0
+    --> degree 3 =   0
+--------------------------------------------------------------------
+SHOVEL --> [   17179,   18476] bound    # Day 07 - Lava Flows
+X      --> [   14955,   13453] bound    # Day 07 - Lava Flows
+--------------------------------------------------------------------
+```
+
+### Cross-Check:
+```
+783 [equations] = 329 [ripple_1] + 454 [dribble + ripple_2]
+870 [nodes]     = 615 [bound]    + 168 [assumed+] + 87 [assumed]
+```
+---
+
+## Day 08 - Word Pass
+> https://adventofcode.com/2026/day/8
+
+### Input: [`input-08.txt`](./day-08/input-08.txt)
+
+### Code: [`code-08.pl`](./day-08/code-08.pl)
 
 ### Output:
 ```text
-SHOVEL --> [17179,18476]
-X      --> [?????,?????]
+
 ```
 
 ---

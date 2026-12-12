@@ -6,6 +6,7 @@
 	"editor.useTabStops": true,
 	"editor.tabSize": 4,
 	"editor.insertSpaces": false,
+	"editor.minimap.enabled": false,
 	"files.autoGuessEncoding": false,
 	"files.encoding": "utf8",
 	"files.eol": "\n",
@@ -14,6 +15,7 @@
 	"files.trimTrailingWhitespace": true,
 	"files.readonlyInclude": {
 		 "**/input*": true,
-		 "**/test*": true
+		 "**/test*": true,
+		 "**/output*": true
 	}
 }
