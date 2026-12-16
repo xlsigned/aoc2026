@@ -195,11 +195,20 @@ X      --> [   14955,   13453] bound    # Day 07 - Lava Flows
 
 ### Input: [`input-08.txt`](./day-08/input-08.txt)
 
-### Code: [`code-08.pl`](./day-08/code-08.pl)
+### Code: [`code-08.pl`](./day-08/code-08.pl) [`code-08.go`](./day-08/code-08.go)
+> [!NOTE]
+> Part 2 was again a lot more tricky than Part 1, i.e. the **naive** approach would
+> never have finished to find the password at such a huge `OFFSET`. But even with
+> my idea to only seed as much data as needed (which scales with `sqrt` of the `OFFSET`)
+> to produce the final two chunks my **perl** code needs roughly 10 seconds to solve Part 2.
+>
+> The **golang** port of my original **perl** solution is a bit longer but significantly
+> faster (takes less than a second for Part 2).
 
 ### Output:
 ```text
-
+password(jshtfdmc,1345,16): jcmdfshfthmdftjc
+password(jshtfdmc,100000000001345,16): htfshjcfdfshjcmd
 ```
 
 ---
