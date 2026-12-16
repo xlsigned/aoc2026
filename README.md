@@ -213,4 +213,19 @@ password(jshtfdmc,100000000001345,16): htfshjcfdfshjcmd
 
 ---
 
+## Day 09 - Peaceful Parlor
+> https://adventofcode.com/2026/day/9
+
+### Input: [`input-09.txt`](./day-09/input-09.txt)
+
+### Code: [`code-09.pl`](./day-09/code-09.pl)
+
+### Output:
+```text
+
+
+```
+
+---
+
 ![aoc2026](./img/aoc2026.png)
